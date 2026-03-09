@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Controlador de Gastos</title>
+
+  <!-- Fuente Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+  <!-- Chart.js (pie‑chart) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- jsPDF (opcional) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+          integrity="sha512-4vMZ8RZbDlE6s4Z2LrW6IZw0Kdl5MzS+8M4n9OOCoBvX5lBsyD6m1FIECRpO+6QZKaCjuv2abYg+YLFYhncU4g=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- Nuestro CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+
+    <h1>Controlador de Gastos</h1>
+
+    <!-- ==================== FORMULARIO ==================== -->
+    <section class="card form-section">
+      <h2>Agregar gasto</h2>
+      <form id="expense-form">
+
+        <!-- **CAMBIO IMPORTANTE** → texto con placeholder dd/mm/yyyy -->
+        <label>
+          Fecha (dd/mm/aaaa)
+          <input type="text"
+                 id="date"
+                 placeholder="dd/mm/aaaa"
+                 pattern="\d{2}/\d{2}/\d{4}"
+                 required>
+        </label>
+
+        <label>
+          Categoría
+          <select id="category" required>
+            <option value="" disabled selected>—Selecciona—</option>
+            <option>Alimentación</option>
+            <option>Transporte</option>
+            <option>Vivienda</option>
+			<option>Facturas</option>
+            <option>Entretenimiento</option>
+            <option>Salud</option>
+            <option>Otros</option>
+          </select>
+        </label>
+
+        <label>
+          Descripción
+          <input type="text" id="description"
+                 placeholder="Ej.: Supermercado" required>
+        </label>
+
+        <label>
+          Cantidad (€)
+          <input type="number" id="amount"
+                 min="0" step="0.01"
+                 placeholder="0.00" required>
+        </label>
+
+        <button type="submit">Añadir</button>
+      </form>
+    </section>
+
+    <!-- ==================== RESUMEN ==================== -->
+    <section class="card summary-section">
+      <h2>Resumen</h2>
+      <p>Total gastado: <strong id="total">0.00 €</strong></p>
+      <div id="category-totals"></div>
+      <button id="reset" class="action-btn hidden">Reiniciar</button>
+    </section>
+
+    <!-- ==================== LISTADO ==================== -->
+    <section class="card table-section">
+      <h2>Lista de gastos</h2>
+      <table id="expenses-table">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Categoría</th>
+            <th>Descripción</th>
+            <th>Monto (€)</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <button id="export-csv" class="action-btn">Exportar a CSV</button>
+    </section>
+
+    <!-- ==================== GRÁFICO ==================== -->
+    <section class="card chart-section">
+      <h2>Distribución por categoría</h2>
+
+      <div class="chart-wrapper">
+        <button id="generate-chart" class="action-btn">Generar gráfico</button>
+        <canvas id="pieChart" width="400" height="400"
+                style="display:none;"></canvas>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Nuestro JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

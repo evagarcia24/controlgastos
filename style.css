@@ -1,0 +1,221 @@
+/* ==============================================================
+   1️⃣  VARIABLES DE DISEÑO
+   ============================================================== */
+:root {
+  /* Paleta */
+  --color-bg          : #f4f6f9;
+  --color-surface    : #ffffff;
+  --color-primary    : #0069d9;
+  --color-primary-dk : #0053a6;
+  --color-danger     : #d9534f;
+  --color-danger-dk  : #c9302c;
+  --color-success    : #28a745;
+  --color-muted      : #6c757d;
+  --color-border     : #e0e0e0;
+  --color-divider    : #dcdfe6;
+
+  /* Tipografía */
+  --font-family      : 'Inter', -apple-system, BlinkMacSystemFont,
+                       'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-size-base   : 1rem;
+  --font-size-sm     : .875rem;
+  --font-size-lg     : 1.125rem;
+
+  /* Esquinas y sombras */
+  --radius-sm        : 4px;
+  --radius-md        : 8px;
+  --shadow-sm        : 0 1px 3px rgba(0,0,0,.08);
+  --shadow-md        : 0 4px 12px rgba(0,0,0,.12);
+}
+
+/* ==============================================================
+   2️⃣  RESET & BASE
+   ============================================================== */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html { font-size: 100%; }   /* 1 rem = 16 px */
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: var(--color-muted);
+  background: var(--color-bg);
+}
+
+/* ==============================================================
+   3️⃣  CONTENEDOR PRINCIPAL
+   ============================================================== */
+.container {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* Título */
+h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #212529;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+/* ==============================================================
+   4️⃣  TARJETAS (card)
+   ============================================================== */
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.card h2 {
+  margin-top: 0;
+  font-size: 1.5rem;
+  color: #212529;
+  margin-bottom: .75rem;
+}
+
+/* ==============================================================
+   5️⃣  FORMULARIO
+   ============================================================== */
+form {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+form label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+  color: #212529;
+}
+form input,
+form select {
+  padding: .5rem .75rem;
+  font-size: var(--font-size-base);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  margin-top: .25rem;
+  transition: border-color .2s ease;
+}
+form input:focus,
+form select:focus { outline: none; border-color: var(--color-primary); }
+form button[type="submit"] {
+  grid-column: 1 / -1;
+  justify-self: start;
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  padding: .6rem 1.2rem;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background .2s ease;
+}
+form button[type="submit"]:hover { background: var(--color-primary-dk); }
+
+/* ==============================================================
+   6️⃣  RESUMEN
+   ============================================================== */
+.summary-section p {
+  margin: .4rem 0;
+  font-size: var(--font-size-lg);
+  color: #212529;
+}
+#total {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-success);
+}
+
+/* ==============================================================
+   7️⃣  TABLA
+   ============================================================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: .75rem;
+  font-size: var(--font-size-sm);
+}
+thead { background: #e9ecef; }
+thead th {
+  padding: .75rem .5rem;
+  font-weight: 600;
+  text-align: left;
+  color: #212529;
+}
+tbody tr { border-bottom: 1px solid var(--color-divider); }
+tbody tr:nth-child(even) { background: #f8f9fa; }
+td { padding: .55rem .5rem; }
+
+/* Acciones (Eliminar) */
+.actions button {
+  background: var(--color-danger);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: .35rem .55rem;
+  cursor: pointer;
+  font-size: .9rem;
+  transition: background .2s ease;
+}
+.actions button:hover { background: var(--color-danger-dk); }
+
+/* ==============================================================
+   8️⃣  BOTONES DE ACCIÓN (Exportar CSV, Reiniciar, Generar gráfico)
+   ============================================================== */
+.action-btn {
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  padding: .45rem 1rem;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background .2s ease;
+  display: inline-block;          /* no block con margin:auto */
+  margin: .8rem 0 0 0;           /* solo margen superior */
+}
+.action-btn:hover { background: var(--color-primary-dk); }
+
+/* Ocultar elementos con .hidden */
+.hidden { display: none; }
+
+/* ==============================================================
+   9️⃣  CONTENEDOR DEL GRÁFICO (botón + canvas en fila)
+   ============================================================== */
+.chart-wrapper {
+  display: flex;
+  align-items: flex-start;        /* alineación a la izquierda */
+  gap: 1rem;
+  flex-wrap: wrap;                /* si la pantalla es pequeña, pasa a línea nueva */
+}
+
+/* Canvas responsivo */
+.chart-wrapper canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Si quieres limitar altura máxima, por ejemplo 300 px: */
+.chart-wrapper canvas { max-height: 300px; }
+
+/* ==============================================================
+   🔟  RESPONSIVE GENERAL
+   ============================================================== */
+@media (max-width: 600px) {
+  .container { margin: 1rem auto; }
+  h1 { font-size: 1.75rem; }
+  .card { padding: 1rem; }
+  form { grid-template-columns: 1fr; }
+  .action-btn { width: 100%; margin: .8rem 0 0; }
+}
